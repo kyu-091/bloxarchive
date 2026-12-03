@@ -5,10 +5,9 @@ Uma coleção para descobrir e organizar experiências da plataforma Roblox. A a
 ## Tema e equipa
 
 - **Tema:** jogos e experiências da plataforma Roblox.
-- **Alunos:** preencher com os nomes dos elementos do grupo.
-- **Feature A — acrescentar jogos:** preenchido por `[nome do aluno]`.
-- **Feature B — explorar e apagar:** preenchido por `[nome do aluno]`.
-- **Feature C — estatísticas e ordenação:** extra implementado nesta versão.
+- **Feature A — acrescentar jogos:** preenchido por `Francisco`.
+- **Feature B — explorar e apagar:** preenchido por `Alexandru`.
+- **Feature C — estatísticas e ordenação:** preenchido por `Francisco`.
 
 Atualizem os nomes e a distribuição das features para corresponder ao trabalho real do grupo.
 
