@@ -49,6 +49,10 @@ function readFavorites() {
   return favorites;
 }
 
+function save(games) {
+  fs.writeFileSync(gamesFile, JSON.stringify(games, null, 2));
+}
+
 let favoriteIds = readFavorites();
 
 function writeFavorites(nextFavoriteIds) {
@@ -141,6 +145,75 @@ app.get('/api/jogos', (request, response) => {
     }
 
     response.json(games);
+  } catch (error) {
+    sendServerError(response, error);
+  }
+});
+
+app.post('/api/jogos', (request, response) => {
+  try {
+    const name = typeof request.body?.name === 'string' ? request.body.name.trim() : '';
+    const genre = typeof request.body?.genre === 'string' ? request.body.genre.trim() : '';
+    const visits = Number(request.body?.visits);
+
+    if (!name) return response.status(400).json({ error: 'O nome é obrigatório.' });
+    if (!genre) return response.status(400).json({ error: 'O género é obrigatório.' });
+    if (!Number.isFinite(visits) || visits < 0) {
+      return response.status(400).json({ error: 'As visitas têm de ser um número maior ou igual a zero.' });
+    }
+
+    const games = readGames();
+    const numericIds = games.map((game) => Number(game.id)).filter(Number.isFinite);
+    const id = numericIds.length ? Math.max(...numericIds) + 1 : 1;
+    const item = {
+      id,
+      name,
+      genre,
+      visits,
+    };
+
+    games.push(item);
+    save(games);
+    response.status(201).json(item);
+  } catch (error) {
+    sendServerError(response, error);
+  }
+});
+
+app.get('/api/jogos/estatisticas', (_request, response) => {
+  try {
+    const games = readGames();
+    const porGenero = {};
+    let somaVisitas = 0;
+
+    games.forEach((game) => {
+      const genre = String(game.genre || 'Sem género');
+      porGenero[genre] = (porGenero[genre] || 0) + 1;
+      somaVisitas += Number(game.visits) || 0;
+    });
+
+    response.json({
+      total: games.length,
+      porGenero,
+      mediaVisitas: games.length ? somaVisitas / games.length : 0,
+    });
+  } catch (error) {
+    sendServerError(response, error);
+  }
+});
+
+app.delete('/api/jogos/:id', (request, response) => {
+  try {
+    const games = readGames();
+    const index = games.findIndex((game) => String(game.id) === request.params.id);
+    if (index === -1) return response.status(404).json({ error: 'Jogo não encontrado.' });
+
+    games.splice(index, 1);
+    save(games);
+
+    const nextFavoriteIds = favoriteIds.filter((id) => id !== request.params.id);
+    if (nextFavoriteIds.length !== favoriteIds.length) writeFavorites(nextFavoriteIds);
+    response.status(204).send();
   } catch (error) {
     sendServerError(response, error);
   }
