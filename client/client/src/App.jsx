@@ -53,14 +53,20 @@ function App() {
       if (search.trim()) params.set('search', search.trim())
       if (genre) params.set('genre', genre)
       if (subgenre) params.set('subgenre', subgenre)
-      params.set('sort', sort)
+      params.set('sort', sort === 'favorites-desc' ? 'name-asc' : sort)
 
       try {
         const response = await fetch(`${API_URL}/api/jogos?${params}`, {
           signal: controller.signal,
         })
         if (!response.ok) throw new Error('Não foi possível carregar os jogos.')
-        setGames(await response.json())
+        const items = await response.json()
+
+        if (sort === 'favorites-desc') {
+          items.sort((a, b) => (Number(b.favorites) || 0) - (Number(a.favorites) || 0))
+        }
+
+        setGames(items)
       } catch (requestError) {
         if (requestError.name !== 'AbortError') {
           setError(requestError.message)
@@ -169,6 +175,7 @@ function App() {
                 <option value="name-desc">Nome Z–A</option>
                 <option value="visits-desc">Mais visitas</option>
                 <option value="likes-desc">Mais curtidas</option>
+                <option value="favorites-desc">Mais favoritos</option>
               </select>
             </label>
             {(search || genre || subgenre || sort !== 'name-asc') && (
