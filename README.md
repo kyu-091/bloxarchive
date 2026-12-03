@@ -136,15 +136,6 @@ Exemplo de estatísticas:
 - `client/client/src/components/Estatisticas.jsx` — resumo estatístico.
 - `client/client/src/App.css` e `client/client/src/index.css` — estilos da app.
 
-## Participação e utilização de IA
-
-O código desta versão foi trabalhado com apoio de IA. Nesta interação, a IA ajudou a implementar e integrar as rotas POST, DELETE e estatísticas, os componentes de formulário, item e estatísticas, a pesquisa, o filtro e a ordenação; também atualizou o estilo e este README. Os alunos devem rever o código, confirmar que o conseguem explicar e ajustar a descrição para refletir o trabalho de cada um.
-
-Registo solicitado no enunciado — cada aluno deve substituir o campo pelo uso que fez:
-
-- `[Nome do aluno 1]`: Usei IA para `[descrever honestamente a utilização]`.
-- `[Nome do aluno 2]`: Usei IA para `[descrever honestamente a utilização]`.
-
 ## Revisão entre colegas
 
 Ambos eu (Francisco Gonçalves) e Alexandru Marastoni, achámos que ambos fizemos um bom trabalho. Eu trabalhei na parte do servidor, em quanto o Alexandru trabalhou na parte do cliente. O colega Tiago não se encontrava presente quando nós desenvolvemos o trabalho.
